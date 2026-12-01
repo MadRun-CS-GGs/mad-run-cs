@@ -17,3 +17,9 @@ position = Vector2(2425.4, 26.3125)
 scale = Vector2(39.2, 0.1875)
 color = Color(0, 1, 1, 1)
 polygon = PackedVector2Array(-62, -7, -52, -7, -52, 73, -61.897953, 67.66666)
+
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=1338700644]
+position = Vector2(2414.9998, -63.999996)
+scale = Vector2(39.2, 0.18749997)
+color = Color(0, 1, 1, 1)
+polygon = PackedVector2Array(-61.68367, -80, -51.964283, -122.66669, -52.142853, 111.999985, -61.63265, 149.33331)
