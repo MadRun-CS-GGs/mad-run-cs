@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://cb4rt66tgf3u" path="res://scenes/components/goal.tscn" id="9_0rwyd"]
 [ext_resource type="PackedScene" uid="uid://pbiqh2w7icjd" path="res://scenes/components/trampoline.tscn" id="10_kd1n6"]
 [ext_resource type="PackedScene" uid="uid://c1o4lmdx1hd33" path="res://scenes/components/moving_platform.tscn" id="11_b1b5a"]
-[ext_resource type="PackedScene" uid="uid://c7be30wumvrmk" path="res://scenes/components/moving_wall.tscn" id="12_larf0"]
 [ext_resource type="PackedScene" uid="uid://xs35ecly2iky" path="res://scenes/components/disappearing_platform.tscn" id="13_bc3j0"]
 [ext_resource type="PackedScene" uid="uid://bijn2j7la7dgc" path="res://scenes/components/disappearing_wall.tscn" id="14_j3d5s"]
 [ext_resource type="PackedScene" uid="uid://wbxlml340p80" path="res://scenes/components/moving_platform_y.tscn" id="15_8xtds"]
@@ -522,12 +521,6 @@ position = Vector2(1205, -416)
 [node name="MovingPlatformY6" parent="." unique_id=1311166940 instance=ExtResource("15_8xtds")]
 position = Vector2(1467, -471)
 
-[node name="MovingWall2" parent="." unique_id=1589029259 instance=ExtResource("12_larf0")]
-position = Vector2(1599, -231)
-
-[node name="MovingWall3" parent="." unique_id=1582769917 instance=ExtResource("12_larf0")]
-position = Vector2(1533, -570)
-
 [node name="StaticPlatform18" parent="." unique_id=1443745516 instance=ExtResource("3_lxlq5")]
 position = Vector2(1613, -506)
 
@@ -773,12 +766,6 @@ position = Vector2(7494, -413)
 
 [node name="StaticPlatform31" parent="." unique_id=925984678 instance=ExtResource("3_lxlq5")]
 position = Vector2(7515, -170)
-
-[node name="MovingWall4" parent="." unique_id=1279282529 instance=ExtResource("12_larf0")]
-position = Vector2(7600, -529)
-
-[node name="MovingWall5" parent="." unique_id=1132483 instance=ExtResource("12_larf0")]
-position = Vector2(7597, -333)
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=218346532]
 

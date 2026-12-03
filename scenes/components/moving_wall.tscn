@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://bb2v7i6e3yk3b" path="res://scenes/components/moving_wall.gd" id="1_nx1im"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x2fut"]
-size = Vector2(390, 16)
+size = Vector2(379, 23)
 
-[node name="MovingWall" type="AnimatableBody2D" unique_id=1440188068]
+[node name="Aerovias" type="AnimatableBody2D" unique_id=1440188068]
 script = ExtResource("1_nx1im")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1645647204]
@@ -13,7 +13,7 @@ position = Vector2(190, 32)
 shape = SubResource("RectangleShape2D_x2fut")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1702232305]
-position = Vector2(2425.4, 26.3125)
+position = Vector2(2428, 23.000002)
 scale = Vector2(39.2, 0.1875)
 color = Color(0, 1, 1, 1)
 polygon = PackedVector2Array(-62, -7, -52, -7, -52, 73, -61.897953, 67.66666)
@@ -23,3 +23,7 @@ position = Vector2(2414.9998, -63.999996)
 scale = Vector2(39.2, 0.18749997)
 color = Color(0, 1, 1, 1)
 polygon = PackedVector2Array(-61.68367, -80, -51.964283, -122.66669, -52.142853, 111.999985, -61.63265, 149.33331)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1536881926]
+position = Vector2(190.5, -52.5)
+shape = SubResource("RectangleShape2D_x2fut")
