@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ux2ot3xhnk0b" path="res://scripts/components/aerovia_cable.gd" id="1_aerovia"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cable"]
+resource_local_to_scene = true
+size = Vector2(447.2136, 16)
+
+[node name="AeroviaCable" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_aerovia")
+
+[node name="Line2D" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 400, 200)
+width = 4.0
+default_color = Color(0.2, 0.22, 0.25, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(200, 100)
+rotation = 0.4636476
+shape = SubResource("RectangleShape2D_cable")

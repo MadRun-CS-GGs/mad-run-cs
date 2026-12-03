@@ -163,7 +163,7 @@ shape = SubResource("RectangleShape2D_x2fut")
 
 [node name="Polygon2D" type="Polygon2D" parent="Piso1Bajo" unique_id=1147448974]
 color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(-65, -13, -65, -3, 335, -3, 335, -13)
+polygon = PackedVector2Array(-65, -13, -65, -3, 76.61426, -3, 335, -3, 335, -13)
 
 [node name="StaticPlatform2" parent="." unique_id=1754180981 instance=ExtResource("3_lxlq5")]
 position = Vector2(751, -11)

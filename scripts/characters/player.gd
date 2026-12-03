@@ -49,6 +49,12 @@ var wjump_active: bool = true
 # 1 = derecha, -1 = izquierda.
 var last_dir: float = 1.0
 
+# Cable / deslizamiento.
+var is_grinding: bool = false
+var grind_direction: Vector2 = Vector2.ZERO
+var grind_speed: float = 480.0 # Más rápido que el dash (400.0) y speed normal (200.0)
+var momentum_preservation: float = 400.0 # Desaceleración suave en el aire tras soltar el cable
+
 
 # ------------------------------------------------
 # CHECKPOINTS
@@ -75,6 +81,12 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_grinding:
+		_handle_grind_movement(delta)
+		move_and_slide()
+		_update_animation(grind_direction.x)
+		return
+
 	_handle_gravity_and_jump_flags(delta)
 
 	if not controls_enabled:
@@ -83,10 +95,7 @@ func _physics_process(delta: float) -> void:
 		_update_animation(0.0)
 		return
 
-	var direction: float = Input.get_axis(
-		move_left_action,
-		move_right_action
-	)
+	var direction: float = Input.get_axis(move_left_action, move_right_action)
 
 	_handle_jump(direction)
 	_handle_horizontal_movement(direction, delta)
@@ -162,10 +171,15 @@ func _handle_horizontal_movement(
 				current_acceleration * delta
 			)
 		else:
+			# Si lleva más velocidad que el máximo (ej. saliendo de un cable de la Aerovía)
+			# desacelera suavemente en lugar de frenar en seco
+			var accel_rate: float = air_acceleration * acceleration_power_multiplier
+			if absf(velocity.x) > current_max_speed and signf(direction) == signf(velocity.x):
+				accel_rate = momentum_preservation
 			velocity.x = move_toward(
 				velocity.x,
 				direction * current_max_speed,
-				air_acceleration * acceleration_power_multiplier * delta
+				accel_rate * delta
 			)
 
 		sprite.flip_h = direction < 0.0
@@ -341,3 +355,37 @@ func respawn() -> void:
 
 func bounce(force: float) -> void:
 	velocity.y = force
+
+
+# ------------------------------------------------
+# MECÁNICA DE CABLE / DESLIZAMIENTO DIAGONAL
+# ------------------------------------------------
+func start_grind(cable_dir: Vector2, target_speed: float, snap_pos: Vector2) -> void:
+	is_grinding = true
+	grind_direction = cable_dir.normalized()
+	grind_speed = target_speed
+	global_position = snap_pos
+	jump_active = true
+	if grind_direction.x != 0.0:
+		last_dir = signf(grind_direction.x)
+		sprite.flip_h = last_dir < 0.0
+
+
+func stop_grind() -> void:
+	is_grinding = false
+
+
+func _handle_grind_movement(_delta: float) -> void:
+	# Movimiento diagonal puro a lo largo del vector del cable
+	velocity = grind_direction * grind_speed
+
+	# Saltar desde el cable conservando el momentum horizontal
+	if Input.is_action_just_pressed(jump_action):
+		stop_grind()
+		velocity.y = jump_velocity * 0.9
+		velocity.x = grind_direction.x * (grind_speed * 1.15) # Boost al saltar del cable
+		jump_active = false
+	# Soltarse hacia abajo con la tecla de poder/abajo
+	elif Input.is_action_just_pressed(use_power_action):
+		stop_grind()
+		velocity.y = 150.0

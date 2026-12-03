@@ -6,7 +6,7 @@ const LEVEL_SCENES := [
 	"res://scenes/levels/malecon_level.tscn",
 	"res://scenes/levels/lago_Level.tscn",
 	"res://scenes/levels/faro_level.tscn",
-	"res://scenes/levels/level_04.tscn"
+	"res://scenes/levels/Aerovia_Level.tscn"
 ]
 
 @onready var level1_button: Button = $CenterContainer/VBoxContainer/Level1Button

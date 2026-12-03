@@ -45,7 +45,7 @@ text = "FARO"
 [node name="Level4Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=72234540]
 custom_minimum_size = Vector2(220, 40)
 layout_mode = 2
-text = "NIVEL 4"
+text = "AEROVIA"
 
 [node name="RandomButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1980058346]
 layout_mode = 2
