@@ -486,7 +486,7 @@ position = Vector2(581, 2340)
 [node name="CheckpointUpper" parent="Gameplay/Checkpoints" unique_id=1083948720 instance=ExtResource("4_checkpoint")]
 position = Vector2(605, 1376)
 
-[node name="Entities" type="Node2D" parent="Gameplay" unique_id=2113375034]
+[node name="Entities" type="Node2D" parent="Gameplay" unique_id=2113375034 groups=["entities"]]
 
 [node name="ClockCrossbeam" parent="Gameplay/Entities" unique_id=925015695 instance=ExtResource("2_moving_platform")]
 position = Vector2(386, 1930)

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bgt7p82j6we5h"]
+
+[ext_resource type="Script" uid="uid://dkw6juevjw6s2" path="res://scripts/components/power-ups/bache_via_costa.gd" id="1_rkpd7"]
+
+[node name="BacheViaCosta" type="Node" unique_id=436924756]
+script = ExtResource("1_rkpd7")
+metadata/_custom_type_script = "uid://dkw6juevjw6s2"

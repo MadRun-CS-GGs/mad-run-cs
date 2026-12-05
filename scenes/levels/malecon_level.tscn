@@ -163,7 +163,7 @@ position = Vector2(5339, 295)
 [node name="PowerBubble33" parent="Gameplay/Pickups/PowerBubble" unique_id=257750770 instance=ExtResource("14_gh22a")]
 position = Vector2(5289, 61)
 
-[node name="Entities" type="Node2D" parent="Gameplay" unique_id=428637276]
+[node name="Entities" type="Node2D" parent="Gameplay" unique_id=428637276 groups=["entities"]]
 position = Vector2(253, 135)
 
 [node name="One_Way_Wall" parent="Gameplay/Entities" unique_id=2146761323 instance=ExtResource("4_d7lkd")]

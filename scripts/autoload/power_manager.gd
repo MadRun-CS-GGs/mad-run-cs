@@ -10,7 +10,8 @@ extends Node
 #}
 
 const POWER_SCENE: Array[PackedScene] = [
-	preload("res://scenes/power_ups/sopa_fiec.tscn")
+	preload("res://scenes/power_ups/sopa_fiec.tscn"),
+	preload("res://scenes/power_ups/bache_via_costa.tscn")
 ]
 
 func get_random_power() -> BasePowerUp:
