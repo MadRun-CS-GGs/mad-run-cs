@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://g78vla8wle11"]
+
+[ext_resource type="Script" uid="uid://dbqfcd7cirvuq" path="res://scripts/components/power-ups/sopa_fiec.gd" id="1_sqgq4"]
+
+[node name="SopaFiec" type="Node" unique_id=980583859]
+script = ExtResource("1_sqgq4")

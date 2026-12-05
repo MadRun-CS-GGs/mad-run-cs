@@ -28,14 +28,14 @@ func _on_body_entered(body: Node2D) -> void:
 func _give_power(player: CharacterBody2D) -> void:
 	available = false
 
-	var power: int = PowerManager.get_random_power()
+	var power_node: BasePowerUp = PowerManager.get_random_power()
 
-	player.give_power(power)
+	player.give_power(power_node)
 
 	print(
 		player.name,
 		" tocó una Power Bubble y recibió: ",
-		PowerManager.get_power_name(power)
+		player.held_power.get_power_name()
 	)
 
 	_disable_bubble()

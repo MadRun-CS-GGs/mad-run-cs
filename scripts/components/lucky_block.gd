@@ -24,14 +24,14 @@ func hit_from_below(player: CharacterBody2D) -> void:
 
 	_play_hit_animation()
 
-	var power: int = PowerManager.get_random_power()
+	var power_node: BasePowerUp = PowerManager.get_random_power()
 
-	player.give_power(power)
+	player.give_power(power_node)
 
 	print(
 		player.name,
 		" golpeó el Lucky Block y obtuvo: ",
-		PowerManager.get_power_name(power)
+		player.held_power.get_power_name()
 	)
 
 	await get_tree().create_timer(1.0).timeout

@@ -104,17 +104,13 @@ func _on_player2_power_changed(
 
 func _update_power_labels() -> void:
 	if player1 != null:
-		player1_power_label.text = (
-			"P1 | "
-			+ PowerManager.get_power_name(
-				player1.held_power
-			)
-		)
+		var name1 := "Sin poder"
+		if player1.held_power != null:
+			name1 = player1.held_power.get_power_name()
+		player1_power_label.text = "P1 | " + name1
 
 	if player2 != null:
-		player2_power_label.text = (
-			"P2 | "
-			+ PowerManager.get_power_name(
-				player2.held_power
-			)
-		)
+		var name2 := "Sin poder"
+		if player2.held_power != null:
+			name2 = player2.held_power.get_power_name()
+		player2_power_label.text = "P1 | " + name2

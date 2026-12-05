@@ -61,12 +61,12 @@ var checkpoint_position: Vector2
 # POWER SYSTEM
 # ------------------------------------------------
 
-var held_power: int = PowerManager.PowerType.NONE
+# Nodo del poder que el jugador tiene guardado actualmente.
+var held_power: BasePowerUp = null
 
+# Multiplicadores de velocidad. Los poderes los modifican directamente.
 var speed_power_multiplier: float = 1.0
 var acceleration_power_multiplier: float = 1.0
-
-var speed_boost_version: int = 0
 
 
 func _ready() -> void:
@@ -96,11 +96,13 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_animation(direction)
 
+
 func set_controls_enabled(enabled: bool) -> void:
 	controls_enabled = enabled
 
 	if not enabled:
 		velocity.x = 0.0
+
 
 # ------------------------------------------------
 # MOVIMIENTO
@@ -243,83 +245,43 @@ func _handle_power_input() -> void:
 		use_held_power()
 
 
-func give_power(power: int) -> void:
-	held_power = power
+func give_power(power_node: BasePowerUp) -> void:
+	if held_power != null:
+		held_power.power_finished.disconnect(_on_power_finished)
+		held_power.cleanup()
+		held_power.queue_free()
 
-	var power_name: String = PowerManager.get_power_name(
-		held_power
-	)
+	held_power = power_node
+	held_power.player = self
+	held_power.power_finished.connect(_on_power_finished)
+	add_child(held_power)
 
-	print(
-		name,
-		" recibió: ",
-		power_name
-	)
+	power_changed.emit(held_power.get_power_name())
 
-	power_changed.emit(power_name)
+	print(name, " recibió: ", held_power.get_power_name())
 
 
 func use_held_power() -> void:
-	if held_power == PowerManager.PowerType.NONE:
+	if held_power == null:
 		return
 
-	var power_to_use: int = held_power
+	print(name, " usó: ", held_power.get_power_name())
 
-	print(
-		name,
-		" usó: ",
-		PowerManager.get_power_name(power_to_use)
-	)
-
-	held_power = PowerManager.PowerType.NONE
-	power_changed.emit("Sin poder")
-	
-	match power_to_use:
-		PowerManager.PowerType.SOPA_FIEC:
-			_activate_sopa_fiec()
-
-		PowerManager.PowerType.BACHE_VIA_COSTA:
-			print("Bache todavía no implementado")
-
-		PowerManager.PowerType.GRANIZO_GUAYACO:
-			print("Granizo todavía no implementado")
-
-		PowerManager.PowerType.GUARDIA_ESPOL:
-			print("Escudo todavía no implementado")
-
-		PowerManager.PowerType.CANGREJO_ALBORADA:
-			print("Cangrejo todavía no implementado")
+	# El poder se hace cargo de su propio ciclo de vida.
+	held_power.activate()
 
 
 func has_power() -> bool:
-	return held_power != PowerManager.PowerType.NONE
+	return held_power != null
 
 
-# ------------------------------------------------
-# PODERES
-# ------------------------------------------------
-
-func _activate_sopa_fiec() -> void:
-	speed_boost_version += 1
-
-	var current_version: int = speed_boost_version
-
-	speed_power_multiplier = 1.30
-	acceleration_power_multiplier = 1.30
-
-	print(name, " tiene Speed Boost durante 3 segundos")
-
-	await get_tree().create_timer(3.0).timeout
-
-	# Si se activó otra Sopa mientras este temporizador esperaba,
-	# este temporizador antiguo no debe cancelar el boost nuevo.
-	if current_version != speed_boost_version:
+func _on_power_finished() -> void:
+	if held_power == null:
 		return
 
-	speed_power_multiplier = 1.0
-	acceleration_power_multiplier = 1.0
-
-	print(name, " terminó Speed Boost")
+	held_power.queue_free()
+	held_power = null
+	power_changed.emit("Sin poder")
 
 
 # ------------------------------------------------
