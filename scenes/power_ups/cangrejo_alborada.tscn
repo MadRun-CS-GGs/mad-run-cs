@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://crdu8b2ah5cia"]
+
+[ext_resource type="Script" uid="uid://b7g71ow0muy4e" path="res://scripts/components/power-ups/cangrejo_alborada.gd" id="1_slr8c"]
+
+[node name="CangrejoAlborada" type="Node" unique_id=843695683]
+script = ExtResource("1_slr8c")
+metadata/_custom_type_script = "uid://b7g71ow0muy4e"

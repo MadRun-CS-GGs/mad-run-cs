@@ -68,8 +68,9 @@ var held_power: BasePowerUp = null
 var speed_power_multiplier: float = 1.0
 var acceleration_power_multiplier: float = 1.0
 
-# Contador para stuns encadenados
+# Contador para encadenados
 var _stun_version: int = 0
+var _slow_version: int = 0
 
 func _ready() -> void:
 	add_to_group("player")
@@ -295,6 +296,21 @@ func stun(duration: float) -> void:
 	
 	if _stun_version == current:
 		set_controls_enabled(true)
+
+
+func slow(duration: float, multipler: float) -> void:
+	_slow_version += 1
+	var current := _slow_version
+	
+	speed_power_multiplier = multipler
+	acceleration_power_multiplier = multipler
+	
+	await get_tree().create_timer(duration).timeout
+	
+	if _slow_version == current:
+		speed_power_multiplier = 1.0
+		acceleration_power_multiplier = 1.0
+
 
 # ------------------------------------------------
 # CHECKPOINTS / RESPAWN

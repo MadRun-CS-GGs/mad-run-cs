@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dwuhjs4llvfgq"]
+
+[ext_resource type="Script" uid="uid://d3kacmhkfqy5p" path="res://scenes/components/cangrejo_proyectil.gd" id="1_2t5pe"]
+[ext_resource type="Texture2D" uid="uid://navoa1axjspl" path="res://assets/tilesets/dev/dev_tiles.png" id="2_jtrxq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icyp6"]
+atlas = ExtResource("2_jtrxq")
+region = Rect2(75.83864, 41.653767, 20.359741, 12.798573)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slr8c"]
+size = Vector2(20, 12)
+
+[node name="CangrejoProyectil" type="Area2D" unique_id=1869600445]
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_2t5pe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1780855559]
+texture = SubResource("AtlasTexture_icyp6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1673866176]
+shape = SubResource("RectangleShape2D_slr8c")
+debug_color = Color(0.8231472, 0.39889377, 0.0893982, 0.41960785)
